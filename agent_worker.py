@@ -62,7 +62,7 @@ def generate_spoken_reply(client: genai.Client, history: list, wav_path: Path) -
     )
 
     reply_text = (response.text or "").strip()
-    # Strip any stray markdown characters just in case
+    
     reply_text = re.sub(r"[*#`_~]", "", reply_text)
     reply_text = re.sub(r"\s+", " ", reply_text).strip()
 
@@ -73,7 +73,7 @@ def generate_spoken_reply(client: genai.Client, history: list, wav_path: Path) -
                 parts=[types.Part.from_text(text=reply_text)],
             )
         )
-        # Keep last 8 turns (4 Q&A pairs) so latency stays low
+        
         if len(history) > 8:
             del history[:-8]
 
